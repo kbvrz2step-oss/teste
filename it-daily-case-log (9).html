@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บันทึกเคสงานประจำวัน แผนกช่าง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&family=Mali:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1730;--ink2:#566480;--line:#E7E2D6;--bg:#F5F2EB;--teal:#9A7420;--gold:#C9A24B;--gold2:#E8CB84;--amber:#B86E00;--amberbg:#FFF1D6;--blue:#2450D6;--bluebg:#E6ECFF;--green:#1B7F55;--greenbg:#DFF4EA;--red:#C03A2B;--redbg:#FDE8E5}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 'Noto Sans Thai',Sarabun,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--ink);color:#fff;padding:22px 28px}
+.hw,main{max-width:1280px;margin:auto}
+.hw{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px;font-weight:700}
+header p{margin:2px 0 0;color:#AEB9D0;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools label{font-size:12.5px;color:#AEB9D0;display:flex;gap:6px;align-items:center}
+.tools input{background:#22345C;border:1px solid #3A4F80;border-radius:8px;padding:6px 8px;color:#fff;color-scheme:dark}
+.btn{border:0;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
+.btn.g{background:transparent;border:1px solid #4A5F90}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid #5BB8C0;outline-offset:2px}
+main{padding:22px 28px 48px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.k{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer}
+.k span{font-size:13px;color:var(--ink2)}
+.k b{display:block;font-size:30px;line-height:1.15}
+.k.on{box-shadow:0 0 0 2px var(--c)}
+.bar{display:flex;gap:10px;margin:22px 0 10px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.bar h2{margin:0;font-size:17px}
+#q{border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-width:240px;background:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse}
+#main-t{min-width:1000px}
+th{background:#F7F9FC;text-align:left;font-size:13px;color:var(--ink2);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+td small{display:block;color:var(--ink2);font-size:12px}
+td.ok,td.wn,td.rd,td.dn{font-weight:600}
+td.ok,td.dn{color:var(--green)}td.wn{color:var(--amber)}td.rd{color:var(--red);font-weight:700}
+td.ok small,td.wn small,td.rd small,td.dn small{color:inherit;font-weight:400}
+tr.od{background:#FFF8F7}
+tr.od td:first-child{box-shadow:inset 4px 0 var(--red)}
+.pr{padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p0{background:var(--redbg);color:var(--red)}.p1{background:var(--amberbg);color:var(--amber)}.p2{background:var(--bluebg);color:var(--blue)}.p3{background:#EDF0F4;color:var(--ink2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;white-space:nowrap}
+.seg button{border:0;background:#fff;padding:5px 11px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.seg .on0{background:var(--amberbg);color:var(--amber);font-weight:700}
+.seg .on1{background:var(--bluebg);color:var(--blue);font-weight:700}
+.seg .on2{background:var(--greenbg);color:var(--green);font-weight:700}
+.act{white-space:nowrap}
+.act button{border:0;background:none;color:var(--teal);cursor:pointer;font-size:13px;padding:2px 6px}
+.empty{text-align:center;padding:44px 14px;color:var(--ink2)}
+.empty button{margin-top:10px}
+body.lock header,body.lock main{display:none}
+#lg{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;z-index:50;padding:16px}
+#lg[hidden]{display:none}
+.lc{background:#fff;border-radius:16px;padding:30px;width:min(400px,100%);display:grid;gap:12px}
+.lc h2{margin:0;font-size:20px}.lc p{margin:0;color:var(--ink2);font-size:14px}
+.lc input{border:1px solid #C9D2DF;border-radius:9px;padding:10px 12px;width:100%;background:#fff}
+.lc a{color:var(--teal);font-size:13px;cursor:pointer;text-align:center}
+.le{color:var(--red);font-size:13px;min-height:1.4em}
+.rc{font:700 24px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2px;text-align:center;background:var(--bg);border:2px dashed var(--teal);border-radius:10px;padding:16px}
+.dp{padding:22px;display:grid;gap:12px}.dp h3{margin:0;font-size:18px}.dp p{margin:0;color:var(--ink2)}
+.cl{display:grid;gap:8px;max-height:46vh;overflow:auto}
+.ci{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:8px 12px;font-size:14px}
+.ci small{display:block;color:var(--ink2);font-size:12px}
+.bn{background:var(--redbg);border:1px solid #F0B8B0;color:var(--red);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.inf{color:var(--ink2);font-size:13px;margin:0 0 12px}
+.wb{background:var(--redbg);color:var(--red);border-radius:8px;padding:10px 12px;font-size:14px}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px}
+.cm{display:flex;justify-content:space-between;align-items:center}.cm h3{margin:0}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cg b{font-size:12.5px;color:var(--ink2);padding:4px 0}
+.dy{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 2px;min-height:54px;cursor:pointer;display:grid;align-content:start;gap:2px}
+.dy small{font-size:11px;color:var(--ink2);min-height:1em}
+.dy.hd{background:var(--greenbg);border-color:#BFE3D1}.dy.hp{background:var(--amberbg);border-color:#F0D49A}
+.dy.td{outline:2px solid var(--teal)}.dy.sl{background:var(--ink);color:#fff;border-color:var(--ink)}.dy.sl small{color:#C9D2E6}
+.dy:disabled{opacity:.35;cursor:default}
+.lk{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+.lk.g{background:var(--greenbg);border:1px solid #BFE3D1}.lk.a{background:var(--amberbg);border:1px solid #F0D49A}
+.hl{border:0;background:none;color:var(--teal);cursor:pointer;font-size:12px;padding:0;text-decoration:underline}
+.tl{list-style:none;margin:0;padding:0 0 0 6px}
+.tl li{position:relative;padding:0 0 16px 22px;border-left:2px solid var(--line)}
+.tl li:last-child{border-left-color:transparent;padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tl b{display:block}.tl small{color:var(--ink2);font-size:12.5px;line-height:1.6}
+dialog{border:0;border-radius:14px;padding:0;width:min(580px,94vw)}
+dialog::backdrop{background:#14213D99}
+form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+form h3{grid-column:1/-1;margin:0;font-size:18px}
+form label{font-size:13px;color:var(--ink2);display:grid;gap:4px}
+form .w{grid-column:1/-1}
+form input,form select,form textarea{border:1px solid #C9D2DF;border-radius:8px;padding:8px 10px;background:#fff}
+.fa{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
+/* ===== premium theme ===== */
+body{background:radial-gradient(1100px 420px at 90% -8%,#EADFC0 0,transparent 62%),var(--bg)}
+h1,.lc h2,.dp h3,.cm h3,form h3,.bar h2{font-family:'Noto Serif Thai','Noto Sans Thai',serif}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:linear-gradient(120deg,#08112A 0%,#0F2147 55%,#17305F 100%);position:relative;border-bottom:1px solid #C9A24B55}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.brand{display:flex;gap:14px;align-items:center}
+.mk{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:700 18px/1 'Noto Serif Thai',serif;color:#0B1730;background:linear-gradient(135deg,#EFD58F,#B98C2F);box-shadow:0 8px 20px -8px #C9A24B,inset 0 1px 0 #fff8;flex:none}
+.eyebrow{display:block;font-size:10.5px;letter-spacing:.24em;color:var(--gold2);font-weight:600}
+header h1{font-size:23px;line-height:1.3;letter-spacing:.2px}
+header p{color:#9FB0D0;margin:0}
+.tools{gap:10px}
+.btn{background:linear-gradient(135deg,#E8CB84,#C09A3C);color:#0B1730;font-weight:700;border-radius:12px;padding:10px 20px;box-shadow:0 8px 18px -10px #B98C2F,inset 0 1px 0 #fff7;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px #B98C2F}
+.btn.g{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none;font-weight:600}
+.btn.g:hover{background:rgba(255,255,255,.14)}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,23,48,.06);font-weight:600}
+.btn[style*="red"]{color:#fff;box-shadow:none}
+.tb2{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:16px;box-shadow:0 12px 30px -20px rgba(11,23,48,.35)}
+.rng,.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rng label{font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.rng input,#q{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#FBFAF6;color:var(--ink)}
+.chip{border:1px solid var(--gold);background:#FFF9E8;color:#7A5A12;border-radius:999px;padding:6px 16px;font-weight:600;cursor:pointer}
+.chip:hover{background:#FFF1C9}
+.rng input:focus,#q:focus,form input:focus,form select:focus,form textarea:focus,.lc input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+main{padding-top:22px}
+.k{border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;position:relative;overflow:hidden;box-shadow:0 12px 28px -20px rgba(11,23,48,.4);transition:transform .15s,box-shadow .15s}
+.k::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.k:hover{transform:translateY(-2px)}
+.k.on{box-shadow:0 0 0 2px var(--c),0 14px 30px -16px rgba(11,23,48,.4)}
+.k b{font-size:34px;font-weight:700;letter-spacing:-.5px}
+.bar h2{font-size:19px}
+.card{border-radius:18px;border-color:var(--line);box-shadow:0 18px 44px -28px rgba(11,23,48,.45)}
+th{background:#FAF7EF;color:#6B5A2E;font-size:12px;letter-spacing:.04em}
+td{border-bottom-color:#EFEBDF}
+tbody tr:hover{background:#FCFAF4}
+tr.od:hover{background:#FFF1EE}
+.seg{border:0;background:#F3EFE4;padding:3px;gap:2px}
+.seg button{border-radius:999px;padding:5px 12px;background:transparent}
+.seg .on0,.seg .on1,.seg .on2{box-shadow:0 1px 3px rgba(11,23,48,.15)}
+.pr{letter-spacing:.2px}
+dialog{border-radius:20px;box-shadow:0 30px 80px -20px rgba(8,16,36,.65)}
+dialog::backdrop{background:rgba(8,16,36,.6);backdrop-filter:blur(5px)}
+.dp{border-top:4px solid var(--gold)}
+form{padding:26px}
+.ci{border-radius:10px}
+#lg{background:radial-gradient(900px 520px at 82% 8%,rgba(201,162,75,.30),transparent 60%),radial-gradient(800px 600px at 4% 96%,rgba(36,80,214,.30),transparent 60%),linear-gradient(135deg,#070F24,#0F2147);overflow:auto;padding:0}
+#lg::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 15%,transparent 72%);mask-image:radial-gradient(circle at 50% 40%,#000 15%,transparent 72%)}
+.lw{position:relative;display:grid;grid-template-columns:1.1fr 430px;gap:64px;align-items:center;width:min(1060px,100%);padding:36px 28px}
+.lb{color:#fff}
+.lb .mk{width:58px;height:58px;font-size:21px;margin-bottom:26px}
+.lb .eyebrow{margin-bottom:12px}
+.lb h1{font-size:42px;line-height:1.25;margin:0 0 16px;font-weight:700}
+.lb h1 em{font-style:normal;color:var(--gold2)}
+.lb p{color:#A9B8D6;max-width:440px;margin:0 0 28px;font-size:15px}
+.lb ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;color:#D5DDEE;font-size:14px}
+.lb li{display:flex;gap:14px;align-items:center}
+.lb li::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold);flex:none}
+.lc{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:38px 32px 30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75);gap:14px;position:relative;width:auto}
+.lc::before{content:"";position:absolute;left:32px;right:32px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.lc h2{font-size:25px;color:var(--ink)}
+.lc input{padding:13px 16px;border-radius:12px;border:1px solid #DAD3C2;background:#FBFAF6;font-size:15px}
+.lc .btn{padding:13px;font-size:15px;width:100%}
+@media(max-width:860px){.lw{grid-template-columns:1fr;gap:26px;padding:28px 16px}.lb h1{font-size:28px}.lb ul{display:none}.lb .mk{margin-bottom:16px}}
+@media(prefers-reduced-motion:no-preference){@keyframes up{from{opacity:0;transform:translateY(10px)}}.tb2{animation:up .5s both}.card{animation:up .6s .1s both}.lc{animation:up .6s both}.lb{animation:up .7s both}}
+.fa{flex-wrap:wrap}
+.ib{grid-column:1/-1;background:#FFF9E8;border:1px solid #EAD9A6;color:#6B5A2E;border-radius:10px;padding:10px 12px;font-size:13px}
+form label.ck{display:flex;gap:8px;align-items:center;font-size:13px}
+form .ck input{padding:0;width:16px;height:16px;accent-color:#B98C2F}
+.dp input{border:1px solid #C9D2DF;border-radius:10px;padding:9px 12px;background:#fff;min-width:0}
+.dp input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+.sec{display:grid;gap:8px}.sec p{margin:0;font-size:13px}
+.ar{display:flex;gap:8px;flex-wrap:wrap}.ar input{flex:1}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chp{display:inline-flex;align-items:center;gap:6px;background:#F3EFE4;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.chp i{font-style:normal;font-size:11px;color:var(--amber)}
+.chp button{border:0;background:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;color:var(--red);line-height:1}
+.wh{display:flex;gap:10px;align-items:flex-end}.wh label{flex:1}.wh .btn{white-space:nowrap}
+.qa{display:flex;gap:8px;flex-wrap:wrap}.qa input{flex:1;min-width:170px}.qa[hidden]{display:none}
+.tabs{display:flex;gap:6px;background:#F3EFE4;padding:4px;border-radius:12px}
+.tab{flex:1;border:0;background:transparent;padding:8px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(11,23,48,.15)}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+form label[hidden]{display:none}
+@media(max-width:640px){.cks{grid-template-columns:1fr}}
+.me{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px 5px 5px;color:#fff;cursor:pointer;text-align:left}
+.me:hover{background:rgba(255,255,255,.14)}
+.me i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 'Noto Serif Thai',serif;font-style:normal;color:#0B1730;background:linear-gradient(135deg,#EFD58F,#B98C2F)}
+.me span{display:grid;line-height:1.25;font-size:13.5px;font-weight:600}.me small{font-size:11px;font-weight:400;color:#9FB0D0}
+.dp select{border:1px solid #C9D2DF;border-radius:10px;padding:9px 12px;background:#fff;min-width:0}
+.chp button.rs{width:auto;border-radius:999px;padding:0 9px;font-size:11px;color:var(--teal)}
+@media(max-width:640px){.me span{display:none}}
+#report{display:none}
+@media(max-width:640px){header,main{padding-left:14px;padding-right:14px}form{grid-template-columns:1fr}}
+@media print{
+@page{size:A4 landscape;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;font-size:12px}
+header,main,dialog{display:none!important}
+#report{display:block}
+.rh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.rh h1{font-size:20px}.rh p{color:var(--teal);font-weight:600;font-size:14px;margin:0}
+.rm{text-align:right;font-size:12px;color:var(--ink2)}
+.rs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.rs div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.rs b{display:block;font-size:18px}.rs span{font-size:11px;color:var(--ink2)}
+#report th{background:var(--ink);color:#fff;font-size:11px;padding:6px 8px}
+#report td{padding:6px 8px;font-size:11px}
+thead{display:table-header-group}tr{break-inside:avoid}
+.sig{display:flex;justify-content:space-around;margin-top:40px;text-align:center;break-inside:avoid}
+.sg{width:270px;font-size:12px}
+.sg .sn{height:46px;font:italic 500 22px/46px 'Mali','Sriracha','Noto Sans Thai',Tahoma,sans-serif;color:#1B3A8A;white-space:nowrap;overflow:hidden}
+.sg .sl{border-top:1px solid var(--ink);margin:0 8px 6px}
+.sg b{display:block;margin-top:2px}.sg span{color:var(--ink2);font-size:11px}
+#report .rc2{display:grid;grid-template-columns:320px 1fr;gap:12px;margin-bottom:12px}
+#report .rcd{border:1px solid var(--line);border-radius:8px;padding:10px 12px;break-inside:avoid}
+#report .rh2{font-size:13px;margin:12px 0 8px;border-left:4px solid var(--teal);padding-left:8px}
+#report .rcd .rh2{margin-top:0}
+#report .rh2 span{font-weight:400;color:var(--ink2);font-size:11px;margin-left:8px}
+#report .rdw{display:flex;gap:16px;align-items:center}
+#report .rdn{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}
+#report .rdn>div{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+#report .rdn b{font-size:20px;line-height:1.1}#report .rdn span{font-size:10px;color:var(--ink2)}
+#report .rlg{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:11.5px;flex:1}
+#report .rlg li{display:flex;align-items:center;gap:6px}#report .rlg b{margin-left:auto;padding-left:8px}#report .rlg span{color:var(--ink2);width:34px;text-align:right}
+#report u{display:inline-block;width:10px;height:10px;border-radius:2px;text-decoration:none}
+#report .rl{display:flex;align-items:center;gap:5px;font-size:10.5px;margin-bottom:6px}#report .rl u:not(:first-child){margin-left:10px}
+#report .rg th{background:#EEF1F5;color:var(--ink2);font-weight:600}
+#report .rg td{padding:4px 8px}
+#report .rg td:nth-child(2){width:38%}
+#report .rg td:nth-child(n+3),#report .rg th:nth-child(n+3){text-align:center}
+#report .rb{display:flex;height:14px;background:#EEF1F5;border-radius:3px;overflow:hidden}
+#report .rb i{font:600 9.5px/14px 'Noto Sans Thai',Tahoma,sans-serif;color:#fff;text-align:center;font-style:normal;overflow:hidden}
+#report .tb-d th{background:#1B7F55}#report .tb-w th{background:#B86E00}
+#report .pgb{break-before:page}
+#report>.rcd{margin-bottom:12px}
+#report .rtr{display:flex;align-items:flex-end;gap:3px;height:128px}
+#report .rcl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:8.5px;color:var(--ink2)}
+#report .rcl b{font-weight:600;color:var(--ink);min-height:11px}
+#report .rst{width:72%;display:flex;flex-direction:column;overflow:hidden;border-radius:2px 2px 0 0}
+}
+</style>
+</head>
+<body>
+<header><div class="hw">
+ <div class="brand"><div class="mk">ENG</div><div><span class="eyebrow">ENGINEERING SERVICE DESK</span><h1 id="hn">บันทึกเคสงาน แผนกช่าง</h1><p id="today"></p></div></div>
+ <div class="tools">
+  <button class="me" id="me" onclick="openMe()" title="โปรไฟล์ของฉัน"></button><button class="btn" onclick="openD()">+ เพิ่มเคสใหม่</button>
+  <button class="btn g" onclick="out()">ออกจากระบบ</button>
+ </div>
+</div></header>
+<main>
+ <div class="tb2">
+  <div class="rng"><label>ตั้งแต่ <input type="date" id="f" onchange="render()"></label><label>ถึง <input type="date" id="t" onchange="render()"></label><button class="chip" onclick="today()">วันนี้</button></div>
+  <div class="acts"><button class="btn o" onclick="openCal()">ปฏิทินย้อนหลัง</button><button class="btn o" onclick="build();print()">ออกรายงาน PDF</button><button class="btn o" onclick="openRpt()">รายงานสถิติ</button><button class="btn o" onclick="openMail()">ส่งรายงานทางอีเมล</button><button class="btn o" onclick="openSet()">ตั้งค่า</button><button class="btn o" onclick="expCSV(S.filter(inR),'range')">Export CSV</button></div>
+ </div>
+ <div id="bn"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="bar"><h2>รายการเคส</h2><input id="q" type="search" placeholder="ค้นหาเลขเคส เรื่อง ผู้แจ้ง ผู้รับผิดชอบ" oninput="render()"></div>
+ <div class="card"><table id="main-t"><thead><tr><th>เลขเคส</th><th>เรื่อง</th><th>หมวด</th><th>ความเร่งด่วน</th><th>ผู้รับผิดชอบ</th><th>สถานะ (กดเพื่อเปลี่ยน)</th><th>เวลา</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<dialog id="dlg"><form onsubmit="saveC(event)">
+ <h3 id="dt"></h3><input type="hidden" id="cid">
+ <label class="w">เรื่องที่แจ้ง * (เลือกจากรายการ หรือพิมพ์เอง)<input id="title" required list="subj" oninput="pick()" autocomplete="off" placeholder="คลิกเพื่อเลือก หรือพิมพ์เรื่องใหม่"></label><datalist id="subj"></datalist>
+ <label>ผู้แจ้ง<input id="req"></label>
+ <label>แผนกผู้แจ้ง<input id="dept"></label>
+ <label>หมวดงาน<select id="cat"><option>งานไฟฟ้า</option><option>งานประปา / สุขภัณฑ์</option><option>งานแอร์ / ระบายอากาศ</option><option>งานไม้ / เฟอร์นิเจอร์</option><option>งานสี / ผนัง / ฝ้า / พื้น</option><option>งานโยธา / โครงสร้าง / หลังคา</option><option>งานเครื่องจักร / ลิฟต์ / ปั๊ม</option><option>งานสระว่ายน้ำ / สวน / ภูมิทัศน์</option><option>งานครัว / เครื่องใช้ไฟฟ้า</option><option>งานความปลอดภัย / ล็อกประตู</option><option>งานอื่น ๆ</option></select></label>
+ <label>ความเร่งด่วน<select id="pri"><option>ด่วน</option><option>สูง</option><option>ปานกลาง</option><option>ต่ำ</option></select></label>
+ <div class="w wh"><label>ผู้รับผิดชอบ (เลือกจากรายชื่อที่เพิ่มไว้)<select id="who"></select></label><button type="button" class="btn o" onclick="qAdd()">+ เพิ่มผู้รับผิดชอบ</button></div>
+ <div class="w qa" id="qa" hidden><input id="qn" placeholder="พิมพ์ชื่อผู้รับผิดชอบใหม่ เช่น ช่างสมชาย" autocomplete="off" onkeydown="if(event.key=='Enter'){event.preventDefault();qSave()}"><button type="button" class="btn" onclick="qSave()">เพิ่มและเลือก</button><button type="button" class="btn o" onclick="qCancel()">ยกเลิก</button></div>
+ <label class="w">หมายเหตุ / วิธีแก้ไข<textarea id="note" rows="3"></textarea></label>
+ <div class="fa"><button type="button" class="btn o" onclick="dlg.close()">ยกเลิก</button><button class="btn">บันทึกเคส</button></div>
+</form></dialog>
+<dialog id="al"></dialog>
+<dialog id="cy"></dialog>
+<dialog id="rt"></dialog>
+<dialog id="hdlg"></dialog>
+<dialog id="ml"></dialog>
+<dialog id="sdlg"></dialog>
+<dialog id="mdlg"></dialog>
+<dialog id="rbd"></dialog>
+<dialog id="cald"></dialog>
+<div id="lg" hidden><div class="lw">
+ <div class="lb"><div class="mk">ENG</div><span class="eyebrow">ENGINEERING SERVICE DESK</span><h1 id="ln">ระบบบันทึก<em>เคสงาน</em><br>แผนกช่าง</h1><p>บันทึก ติดตามสถานะ และสรุปรายงานเคสงานประจำวัน ครบจบในที่เดียว</p><ul><li>ติดตามสถานะและเวลาแก้ไขของทุกเคส</li><li>แจ้งเตือนทันทีเมื่อเคสเกิน 2 ชั่วโมง</li><li>ออกรายงาน PDF พร้อมกราฟสรุป</li></ul></div>
+ <div class="lc"></div></div></div>
+<section id="report"></section>
+<script>
+const K='it-case-log.v1',$=s=>document.querySelector(s),ST=['รอรับเรื่อง','กำลังทำ','เสร็จสิ้น'],PC={'ด่วน':'p0','สูง':'p1','ปานกลาง':'p2','ต่ำ':'p3'};
+let S=[],F={st:'all'};
+try{S=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dstr=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const fT=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const fD=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+const dur=ms=>{if(ms<6e4)return Math.max(0,Math.round(ms/1e3))+' วินาที';const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?h+' ชม.'+(m%60?' '+m%60+' น.':''):m+' น.'};
+const inR=c=>{const d=dstr(c.created);return d>=$('#f').value&&d<=$('#t').value};
+const LIM=2,od=c=>c.status<2&&(Date.now()-c.created)/36e5>LIM,sd=t=>{const d=new Date(t);d.setHours(0,0,0,0);return+d},carry=()=>S.filter(c=>c.status<2&&c.created<sd(Date.now())).sort((a,b)=>a.created-b.created);
+function stats(l){const dn=l.filter(c=>c.status==2);return{n:l.length,w:l.filter(c=>c.status==0).length,p:l.filter(c=>c.status==1).length,d:dn.length,o:l.filter(od).length,avg:dn.length?dn.reduce((a,c)=>a+c.done-c.created,0)/dn.length:0}}
+function today(){$('#f').value=$('#t').value=dstr(Date.now());render()}
+function setF(s){F.st=s;render()}
+function setSt(id,s){const c=S.find(x=>x.id==id);if(c.status==s)return;const t=Date.now();(c.hist=hs(c)).push([s,t,CU?CU.name:'']);c.status=s;if(s>0&&!c.started)c.started=t;c.done=s==2?t:null;save();render()}
+function del(id){if(confirm('ลบเคสนี้ออกจากระบบ?')){S=S.filter(x=>x.id!=id);save();render()}}
+const row=c=>{const o=od(c),e=Date.now()-c.created;
+ const cl=c.status==2?'dn':o?'rd':e>36e5?'wn':'ok',t=c.status==2?`เสร็จ ${fT(c.done)}<small>ใช้เวลา ${dur(c.done-c.created)}</small>`:`ผ่านมา ${dur(e)}<small>${o?'เกิน '+LIM+' ชม. ('+dur(e-LIM*36e5)+')'+(c.ack?' รับทราบแล้ว':''):e>36e5?'ใกล้ครบ '+LIM+' ชม.':'อยู่ในเวลา'}</small>`;
+ return `<tr class="${o?'od':''}"><td><b>${c.no}</b><small>แจ้ง ${fT(c.created)}</small></td><td><b>${esc(c.title)}</b><small>${esc(c.req||'-')} (${esc(c.dept||'-')})</small>${c.note?`<small>หมายเหตุ: ${esc(c.note)}</small>`:''}</td><td>${esc(c.cat)}</td><td><span class="pr ${PC[c.pri]}">${c.pri}</span></td><td>${esc(c.who||'-')}</td><td><div class="seg">${ST.map((n,i)=>`<button class="${c.status==i?'on'+i:''}" onclick="setSt('${c.id}',${i})">${n}</button>`).join('')}</div><small>เปลี่ยนล่าสุด ${sh(c,hs(c).slice(-1)[0][1])} <button class="hl" onclick="showHist('${c.id}')">ดูประวัติ (${hs(c).length})</button></small></td><td class="${cl}">${t}</td><td class="act"><button onclick="openD('${c.id}')">แก้ไข</button>${isAd()?`<button onclick="del('${c.id}')">ลบ</button>`:''}</td></tr>`};
+function render(){
+ const L=S.filter(inR).sort((a,b)=>b.created-a.created),s=stats(L),q=$('#q').value.trim().toLowerCase();
+ const KP=[['all','ทั้งหมด',s.n,'#14213D'],['0','รอรับเรื่อง',s.w,'#B86E00'],['1','กำลังดำเนินการ',s.p,'#2450D6'],['2','เสร็จสิ้น',s.d,'#1B7F55'],['od','เกิน '+LIM+' ชม.',s.o,'#C03A2B']];
+ $('#kpis').innerHTML=KP.map(k=>`<button class="k${F.st==k[0]?' on':''}" style="--c:${k[3]}" onclick="setF('${k[0]}')"><span>${k[1]}</span><b>${k[2]}</b></button>`).join('')+`<div class="k" style="--c:#B98C2F;cursor:default"><span>เวลาแก้ไขเฉลี่ย</span><b style="font-size:22px;padding-top:6px">${s.d?dur(s.avg):'-'}</b></div>`+(carry().length?`<button class="k" style="--c:#7A3FB0" onclick="showCarry()"><span>ค้างข้ามวัน</span><b>${carry().length}</b></button>`:'');
+ const V=L.filter(c=>(F.st=='all'||(F.st=='od'?od(c):c.status==F.st))&&(!q||[c.no,c.title,c.req,c.dept,c.who,c.cat].join(' ').toLowerCase().includes(q)));
+ $('#rows').innerHTML=V.length?V.map(row).join(''):`<tr><td colspan="8" class="empty">${S.length?'ไม่พบเคสตามเงื่อนไขที่เลือก':'ยังไม่มีเคสในระบบ กดเพิ่มเคสใหม่เพื่อเริ่มบันทึก<br><button class="btn o" onclick="sample()">โหลดข้อมูลตัวอย่าง</button>'}</td></tr>`;
+ $('#bn').innerHTML=bnr();
+ $('#today').textContent='วันนี้ '+new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function openD(id){if(!id&&showRetention())return;const c=S.find(x=>x.id==id)||{};$('#cid').value=id||'';fillStf('');$('#qa').hidden=!(!id&&!cfg.staff.length);
+ ['title','req','dept','cat','pri','who','note'].forEach(k=>{const e=$('#'+k);if(e.tagName=='SELECT'&&c[k]&&![...e.options].some(o=>o.value==c[k]))e.add(new Option(c[k]));e.value=c[k]||(e.tagName=='SELECT'?e.options[k=='pri'?2:0].value:'')});
+ $('#dt').textContent=id?'แก้ไขเคส '+c.no:'เพิ่มเคสใหม่';dlg.showModal();$('#title').focus()}
+const SUG=[['หลอดไฟห้องพักขาด / ไม่ติด','งานไฟฟ้า'],['หลอดไฟทางเดิน / ล็อบบี้ / ส่วนกลางขาด','งานไฟฟ้า'],['เต้ารับไฟฟ้าใช้ไม่ได้','งานไฟฟ้า'],['สวิตช์ไฟชำรุด / หลวม','งานไฟฟ้า'],['เบรกเกอร์ตก / ไฟดับเฉพาะห้อง','งานไฟฟ้า'],['ไฟดับทั้งชั้น / ทั้งโซน','งานไฟฟ้า'],['ไฟฟ้าช็อต / ไฟรั่ว','งานไฟฟ้า'],['สายไฟชำรุด / ปลั๊กพ่วงชำรุด','งานไฟฟ้า'],['ติดตั้งหรือเปลี่ยนโคมไฟ','งานไฟฟ้า'],['ไฟฉุกเฉิน / ป้ายทางออกไม่ติด','งานไฟฟ้า'],['ไฟสนาม / ไฟภูมิทัศน์ไม่ติด','งานไฟฟ้า'],['ระบบควบคุมไฟห้องพัก (Room Control) ขัดข้อง','งานไฟฟ้า'],['เครื่องกำเนิดไฟฟ้า / UPS ขัดข้อง','งานไฟฟ้า'],['ตู้ไฟ / ตู้ควบคุมไฟผิดปกติ','งานไฟฟ้า'],['ก๊อกน้ำรั่ว / หยดน้ำ','งานประปา / สุขภัณฑ์'],['ฝักบัวรั่ว / น้ำไหลอ่อน','งานประปา / สุขภัณฑ์'],['ชักโครกตัน / น้ำไหลไม่หยุด','งานประปา / สุขภัณฑ์'],['ท่อระบายน้ำอุดตัน','งานประปา / สุขภัณฑ์'],['น้ำไม่ไหล / แรงดันน้ำต่ำ','งานประปา / สุขภัณฑ์'],['น้ำร้อนไม่ร้อน / เครื่องทำน้ำอุ่นเสีย','งานประปา / สุขภัณฑ์'],['ท่อน้ำแตก / รั่วซึม','งานประปา / สุขภัณฑ์'],['น้ำรั่วจากฝ้าเพดาน','งานประปา / สุขภัณฑ์'],['กลิ่นเหม็นจากท่อ / พื้นระบายน้ำ','งานประปา / สุขภัณฑ์'],['ปั๊มน้ำ / ถังเก็บน้ำผิดปกติ','งานประปา / สุขภัณฑ์'],['สายฉีดชำระ / ที่ใส่กระดาษชำระ / ราวแขวนผ้า ชำรุด','งานประปา / สุขภัณฑ์'],['กระจก / ฉากกั้นอาบน้ำแตก / บานพับเสีย','งานประปา / สุขภัณฑ์'],['ซิลิโคน / ยาแนวห้องน้ำขึ้นรา / หลุดร่อน','งานประปา / สุขภัณฑ์'],['อ่างล้างหน้า / อ่างอาบน้ำชำรุด','งานประปา / สุขภัณฑ์'],['แอร์ไม่เย็น','งานแอร์ / ระบายอากาศ'],['แอร์น้ำหยด / น้ำรั่ว','งานแอร์ / ระบายอากาศ'],['แอร์เสียงดัง / สั่น','งานแอร์ / ระบายอากาศ'],['แอร์ไม่ติด / รีโมท / เทอร์โมสตัทเสีย','งานแอร์ / ระบายอากาศ'],['ล้างแอร์ / บำรุงรักษาตามรอบ','งานแอร์ / ระบายอากาศ'],['พัดลมดูดอากาศชำรุด / เสียงดัง','งานแอร์ / ระบายอากาศ'],['ระบบระบายอากาศส่วนกลางผิดปกติ','งานแอร์ / ระบายอากาศ'],['กลิ่นอับ / ความชื้นสูงในห้อง','งานแอร์ / ระบายอากาศ'],['เครื่องทำน้ำเย็น (Chiller) / AHU / Cooling Tower ขัดข้อง','งานแอร์ / ระบายอากาศ'],['ประตูไม้ฝืด / ปิดไม่สนิท','งานไม้ / เฟอร์นิเจอร์'],['บานพับประตู / ตู้ชำรุด','งานไม้ / เฟอร์นิเจอร์'],['ซ่อมเตียง / หัวเตียง / โครงเตียง','งานไม้ / เฟอร์นิเจอร์'],['เก้าอี้ / โต๊ะ ขาหัก / โยก','งานไม้ / เฟอร์นิเจอร์'],['ตู้เสื้อผ้า / ตู้เก็บของ ชำรุด','งานไม้ / เฟอร์นิเจอร์'],['ลิ้นชัก / รางลิ้นชักเสีย','งานไม้ / เฟอร์นิเจอร์'],['พื้นไม้ / ปาร์เก้ / ลามิเนต ยก / ร่อน / เสียงดัง','งานไม้ / เฟอร์นิเจอร์'],['ผนังไม้ / บัวไม้ / คิ้วไม้ หลุด / ร่อน','งานไม้ / เฟอร์นิเจอร์'],['เคาน์เตอร์ / ตู้โชว์ / ฉากไม้ ซ่อมแซม','งานไม้ / เฟอร์นิเจอร์'],['สั่งทำ / ผลิตเฟอร์นิเจอร์ใหม่','งานไม้ / เฟอร์นิเจอร์'],['ขัด / ลงน้ำมัน / เคลือบเงาไม้','งานไม้ / เฟอร์นิเจอร์'],['ปลวก / มอดไม้ / ไม้ขึ้นรา','งานไม้ / เฟอร์นิเจอร์'],['ติดตั้งชั้นวาง / ราว / แผงไม้','งานไม้ / เฟอร์นิเจอร์'],['โต๊ะเครื่องแป้ง / โต๊ะทำงานห้องพักชำรุด','งานไม้ / เฟอร์นิเจอร์'],['ประตูบานเลื่อน / บานสวิงไม้ปรับแต่ง','งานไม้ / เฟอร์นิเจอร์'],['ติดตั้งฉาก / เวที / แบ็คดรอป งานเลี้ยงและงานอีเวนต์','งานไม้ / เฟอร์นิเจอร์'],['เตียงอาบแดด / ม้านั่งไม้ริมสระชำรุด','งานไม้ / เฟอร์นิเจอร์'],['ราวบันไดไม้ / ระเบียงไม้ / พื้นเดคไม้ ซ่อมแซม','งานไม้ / เฟอร์นิเจอร์'],['ทาสีห้องพัก / เก็บสีผนัง','งานสี / ผนัง / ฝ้า / พื้น'],['สีลอก / ผนังเป็นรอยขูดขีด','งานสี / ผนัง / ฝ้า / พื้น'],['วอลเปเปอร์ / ผนังบุ หลุดร่อน','งานสี / ผนัง / ฝ้า / พื้น'],['ฝ้าเพดานชำรุด / ตกแผ่น','งานสี / ผนัง / ฝ้า / พื้น'],['รอยร้าวผนัง / ปูนกะเทาะ','งานสี / ผนัง / ฝ้า / พื้น'],['ผนังขึ้นรา / คราบน้ำ','งานสี / ผนัง / ฝ้า / พื้น'],['กระเบื้องหลุด / แตก / ร่อน','งานสี / ผนัง / ฝ้า / พื้น'],['ยาแนวกระเบื้อง','งานสี / ผนัง / ฝ้า / พื้น'],['พรมชำรุด / ยกขอบ / เปื้อน','งานสี / ผนัง / ฝ้า / พื้น'],['ตกแต่งเพิ่ม / ปรับปรุงห้อง (Renovation)','งานสี / ผนัง / ฝ้า / พื้น'],['หลังคารั่ว / กันสาด / รางน้ำฝนตัน','งานโยธา / โครงสร้าง / หลังคา'],['พื้นทางเดิน / ลานจอดรถชำรุด','งานโยธา / โครงสร้าง / หลังคา'],['ประตูเหล็ก / ประตูหนีไฟชำรุด','งานโยธา / โครงสร้าง / หลังคา'],['กระจก / บานหน้าต่างแตก / ซีลเสื่อม','งานโยธา / โครงสร้าง / หลังคา'],['มุ้งลวด / ราวระเบียง / ราวบันไดหลวม','งานโยธา / โครงสร้าง / หลังคา'],['งานเชื่อม / งานเหล็ก','งานโยธา / โครงสร้าง / หลังคา'],['อุดรอยรั่วซึมผนังและพื้น (กันซึม)','งานโยธา / โครงสร้าง / หลังคา'],['ลิฟต์ขัดข้อง / หยุดค้าง','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['บันไดเลื่อนขัดข้อง','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['หม้อไอน้ำ / ฮีทปั๊ม / เครื่องทำน้ำร้อนส่วนกลาง','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['ปั๊มน้ำ / ปั๊มดับเพลิงผิดปกติ','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['เครื่องซักผ้า / อบผ้า / รีดผ้า ขัดข้อง','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['ประตูอัตโนมัติ / ประตูหมุนขัดข้อง','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['ตรวจเช็ค / บำรุงรักษาเชิงป้องกัน (PM)','งานเครื่องจักร / ลิฟต์ / ปั๊ม'],['ปั๊ม / ระบบกรองสระว่ายน้ำผิดปกติ','งานสระว่ายน้ำ / สวน / ภูมิทัศน์'],['น้ำสระขุ่น / ค่าน้ำผิดปกติ','งานสระว่ายน้ำ / สวน / ภูมิทัศน์'],['กระเบื้อง / ขอบสระหลุด รั่วซึม','งานสระว่ายน้ำ / สวน / ภูมิทัศน์'],['ระบบรดน้ำต้นไม้ / สปริงเกอร์สวน','งานสระว่ายน้ำ / สวน / ภูมิทัศน์'],['น้ำพุ / บ่อน้ำ / น้ำตกผิดปกติ','งานสระว่ายน้ำ / สวน / ภูมิทัศน์'],['ซ่อมทางเดินสวน / ศาลา / ซุ้มไม้ / รั้ว','งานสระว่ายน้ำ / สวน / ภูมิทัศน์'],['ตู้เย็น / มินิบาร์ไม่เย็น','งานครัว / เครื่องใช้ไฟฟ้า'],['ห้องเย็น / ตู้แช่ครัวผิดปกติ','งานครัว / เครื่องใช้ไฟฟ้า'],['เตาแก๊ส / เตาไฟฟ้า / ฮูดดูดควันชำรุด','งานครัว / เครื่องใช้ไฟฟ้า'],['ท่อดักไขมัน / ท่อน้ำครัวอุดตัน','งานครัว / เครื่องใช้ไฟฟ้า'],['เครื่องล้างจานขัดข้อง','งานครัว / เครื่องใช้ไฟฟ้า'],['ทีวีห้องพักไม่ติด / รีโมทเสีย','งานครัว / เครื่องใช้ไฟฟ้า'],['เครื่องเป่าผม / กาต้มน้ำ ชำรุด','งานครัว / เครื่องใช้ไฟฟ้า'],['เซฟห้องพักล็อก / เปิดไม่ได้','งานครัว / เครื่องใช้ไฟฟ้า'],['Key Card เปิดห้องไม่ได้ / เครื่องอ่านการ์ดเสีย','งานความปลอดภัย / ล็อกประตู'],['ลูกบิด / กลอน / ล็อกประตูชำรุด','งานความปลอดภัย / ล็อกประตู'],['สัญญาณเตือนไฟไหม้ / สปริงเกอร์ผิดปกติ','งานความปลอดภัย / ล็อกประตู'],['ถังดับเพลิง ตรวจเช็ค / เปลี่ยน','งานความปลอดภัย / ล็อกประตู'],['กล้องวงจรปิด / อุปกรณ์รักษาความปลอดภัยผิดปกติ','งานความปลอดภัย / ล็อกประตู'],['ตรวจห้องก่อนส่งมอบ / ห้องปิดซ่อม (Out of Order)','งานอื่น ๆ'],['เตรียมห้อง / พื้นที่งาน VIP','งานอื่น ๆ'],['ย้ายของ / จัดวางเฟอร์นิเจอร์','งานอื่น ๆ'],['งานเร่งด่วนตามคำสั่งผู้บริหาร','งานอื่น ๆ']];
+$('#subj').innerHTML=SUG.map(x=>`<option value="${x[0]}">`).join('');
+function pick(){const t=$('#title').value,m=SUG.filter(x=>t.startsWith(x[0])).sort((a,b)=>b[0].length-a[0].length)[0];if(m)$('#cat').value=m[1]}
+function saveC(ev){ev.preventDefault();const g=k=>$('#'+k).value.trim(),id=$('#cid').value,f={title:g('title'),req:g('req'),dept:g('dept'),cat:g('cat'),pri:g('pri'),who:g('who'),note:g('note')};
+ addNm(f.who);
+ if(id)Object.assign(S.find(x=>x.id==id),f);
+ else{const now=Date.now(),d=dstr(now).replace(/-/g,'').slice(2),n=Math.max(0,...S.filter(c=>c.no.includes(d)).map(c=>+c.no.slice(-3)))+1;
+  S.push({id:'c'+now,no:pfx()+'-'+d+'-'+String(n).padStart(3,'0'),...f,status:0,created:now,hist:[[0,now,CU?CU.name:'']],done:null});if($('#t').value<dstr(now))$('#t').value=dstr(now)}
+ save();dlg.close();render()}
+function sample(){const n=Date.now(),H=36e5;
+ [['แอร์ไม่เย็น ห้อง 1205','แผนกต้อนรับส่วนหน้า','Front Office','งานแอร์ / ระบายอากาศ','สูง','ช่างสมชาย',2,5.5,4.8],['ก๊อกน้ำรั่ว / หยดน้ำ ห้อง 0718','แม่บ้าน','Housekeeping','งานประปา / สุขภัณฑ์','ปานกลาง','ช่างวิชัย',1,3,null],['ไฟดับทั้งชั้น / ทั้งโซน ชั้น 8','รปภ.','Security','งานไฟฟ้า','ด่วน','ช่างประเสริฐ',0,2.6,null],['บานพับประตู / ตู้ชำรุด ตู้เสื้อผ้าห้อง 0903','แม่บ้าน','Housekeeping','งานไม้ / เฟอร์นิเจอร์','ต่ำ','ช่างบุญมี',2,2,0.5],['ประตูไม้ฝืด / ปิดไม่สนิท ห้อง 1101','แผนกต้อนรับส่วนหน้า','Front Office','งานไม้ / เฟอร์นิเจอร์','สูง','ช่างบุญมี',0,0.7,null],['ปั๊ม / ระบบกรองสระว่ายน้ำผิดปกติ','ผู้จัดการฝ่ายห้องพัก','Rooms','งานสระว่ายน้ำ / สวน / ภูมิทัศน์','สูง','ช่างวิชัย',1,28,null],['สีลอก / ผนังเป็นรอยขูดขีด ห้องประชุมเล็ก','ฝ่ายขาย','Sales','งานสี / ผนัง / ฝ้า / พื้น','ต่ำ','ช่างสมชาย',0,50,null]]
+ .forEach((r,i)=>{S.push({id:'s'+n+i,no:pfx()+'-'+dstr(n-r[7]*H).replace(/-/g,'').slice(2)+'-'+String(i+1).padStart(3,'0'),title:r[0],req:r[1],dept:r[2],cat:r[3],pri:r[4],who:r[5],note:'',status:r[6],created:n-r[7]*H,hist:[[0,n-r[7]*H]].concat(r[6]>0?[[1,n-r[7]*H+(r[8]!==null?(r[7]-r[8])*H*.3:r[7]*H*.4)]]:[],r[6]==2?[[2,n-r[8]*H]]:[]),done:r[8]!==null?n-r[8]*H:null});addNm(r[5])});
+ setTimeout(checkAlerts,300);save();render()}
+let lastO;const MT=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],PO=['ด่วน','สูง','ปานกลาง','ต่ำ'];
+function build(o){lastO=o;o=o||{};const f=$('#f').value,t=$('#t').value,C=['#1B7F55','#2450D6','#B86E00'],
+ L=(o.L||S.filter(inR)).slice().sort((a,b)=>a.created-b.created),s=stats(L),per=o.per||(f==t?fD(f):fD(f)+' ถึง '+fD(t)),
+ X=o.sec||{sum:1,chart:1,cat:1,topic:1,done:1,pend:1},N=o.top||5,pc=n=>s.n?Math.round(n/s.n*100):0,a=s.n?s.d/s.n*100:0,b=s.n?a+s.p/s.n*100:0;
+ const seg=(n,c,m)=>n?`<i style="width:${n/m*100}%;background:${c}">${n}</i>`:'';
+ const lgd=`<div class="rl"><u style="background:${C[0]}"></u>เสร็จสิ้น<u style="background:${C[1]}"></u>กำลังดำเนินการ<u style="background:${C[2]}"></u>รอรับเรื่อง</div>`;
+ const grp=(key,head,op)=>{op=op||{};const m={};L.forEach(c=>{const k=key(c)||'ไม่ระบุ';(m[k]=m[k]||[]).push(c)});
+  let E=Object.entries(m).sort(op.sort||((x,y)=>y[1].length-x[1].length));
+  if(op.lim&&E.length>op.lim){const r=E.slice(op.lim-(op.other?1:0));E=E.slice(0,op.lim-(op.other?1:0));if(op.other)E.push(['หัวข้ออื่น ๆ ('+r.length+' หัวข้อ)',r.flatMap(x=>x[1])])}
+  const mx=Math.max(1,...E.map(e=>e[1].length));
+  return E.length?`<table class="rg"><thead><tr><th>${head}</th><th>กราฟแยกตามสถานะ</th><th>เสร็จสิ้น</th><th>กำลังทำ</th><th>รอรับเรื่อง</th><th>รวม</th><th>% สำเร็จ</th><th>เวลาแก้ไขเฉลี่ย</th></tr></thead><tbody>${E.map(([k,l],i)=>{const g=stats(l);return `<tr><td>${op.rank?(i+1)+'. ':''}${esc(k)}</td><td><div class="rb">${seg(g.d,C[0],mx)}${seg(g.p,C[1],mx)}${seg(g.w,C[2],mx)}</div></td><td>${g.d}</td><td>${g.p}</td><td>${g.w}</td><td><b>${g.n}</b></td><td>${g.n?Math.round(g.d/g.n*100):0}%</td><td>${g.d?dur(g.avg):'-'}</td></tr>`}).join('')}</tbody></table>`:'<p class="inf">ไม่มีข้อมูล</p>'};
+ const card=(ttl,h)=>`<div class="rcd"><h2 class="rh2">${ttl}</h2>${h}</div>`;
+ const rr=c=>`<tr><td>${c.no}</td><td>${fT(c.created)}</td><td><b>${esc(c.title)}</b><br>${esc(c.req||'-')} (${esc(c.dept||'-')})</td><td>${esc(c.cat)}</td><td>${c.pri}</td><td>${esc(c.who||'-')}</td><td>${ST[c.status]}${od(c)?' (เกินกำหนด)':''}${hs(c).map(h=>`<span style="display:block;font-size:10px;color:#51607A">${ST[h[0]]} ${sh(c,h[1])}</span>`).join('')}</td><td>${c.done?fT(c.done):'-'}</td><td>${dur((c.done||Date.now())-c.created)}</td></tr>`;
+ const tb=(l,cls,ttl)=>`<h2 class="rh2">${ttl}<span>${l.length} เคส</span></h2><table class="${cls}"><thead><tr><th>เลขเคส</th><th>เวลาแจ้ง</th><th>เรื่อง / ผู้แจ้ง</th><th>หมวด</th><th>เร่งด่วน</th><th>ผู้รับผิดชอบ</th><th>สถานะ / เวลาที่เปลี่ยน</th><th>เวลาเสร็จ</th><th>ระยะเวลา</th></tr></thead><tbody>${l.map(rr).join('')||'<tr><td colspan="9">ไม่มีรายการ</td></tr>'}</tbody></table>`;
+ const dn=L.filter(c=>c.status==2),pn=L.filter(c=>c.status<2).sort((x,y)=>od(y)-od(x)||x.created-y.created),nm=CU?CU.name:'',tt=CU?CU.title:'';
+ const dh=`<div class="rdw"><div class="rdn" style="background:${s.n?`conic-gradient(${C[0]} 0 ${a}%,${C[1]} ${a}% ${b}%,${C[2]} ${b}% 100%)`:'#EEF1F5'}"><div><b>${s.n}</b><span>เคสทั้งหมด</span></div></div><ul class="rlg">${[['เสร็จสิ้น',s.d],['กำลังดำเนินการ',s.p],['รอรับเรื่อง',s.w]].map((x,i)=>`<li><u style="background:${C[i]}"></u>${x[0]}<b>${x[1]}</b><span>${pc(x[1])}%</span></li>`).join('')}</ul></div>`;
+ const ch=card('สถานะเคส',dh),ct=card('สรุปตามหมวดงาน',lgd+grp(c=>c.cat,'หมวดงาน')),P=[];
+ const old=S.reduce((m,c)=>Math.min(m,c.created),Infinity);
+ if(o.from&&isFinite(old)&&dstr(old)>o.from)P.push(`<p class="inf">หมายเหตุ: ข้อมูลในระบบเริ่มตั้งแต่ ${fD(dstr(old))} รายงานนี้จึงอาจไม่ครอบคลุมทั้งช่วงเวลา</p>`);
+ if(!L.length)P.push('<p class="inf">ไม่มีเคสในช่วงเวลาและเงื่อนไขที่เลือก</p>');
+ if(X.sum)P.push(`<div class="rs">${[['เคสทั้งหมด',s.n],['เสร็จสิ้น',s.d],['กำลังดำเนินการ',s.p],['รอรับเรื่อง',s.w],['เกินกำหนดเวลา',s.o],['เวลาแก้ไขเฉลี่ย',s.d?dur(s.avg):'-']].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>`);
+ if(X.chart&&X.cat)P.push(`<div class="rc2">${ch}${ct}</div>`);else{if(X.chart)P.push(ch);if(X.cat)P.push(ct)}
+ if(X.trend&&o.kind){const dm=o.from?new Date(+o.from.slice(0,4),+o.from.slice(5,7),0).getDate():31,
+  T={day:[24,c=>new Date(c.created).getHours(),i=>String(i).padStart(2,'0'),'ชั่วโมงของวัน'],month:[dm,c=>new Date(c.created).getDate()-1,i=>i+1,'วันที่ของเดือน'],year:[12,c=>new Date(c.created).getMonth(),i=>MT[i],'เดือน']}[o.kind],
+  B=Array.from({length:T[0]},(_,i)=>({l:T[2](i),d:0,n:0}));
+  L.forEach(c=>{const x=B[T[1](c)];if(x){c.status==2?x.d++:x.n++}});
+  const mx=Math.max(1,...B.map(x=>x.d+x.n));
+  P.push(card('จำนวนเคสแยกตาม'+T[3],`<div class="rl"><u style="background:${C[0]}"></u>เสร็จสิ้น<u style="background:${C[2]}"></u>ยังไม่เสร็จ</div><div class="rtr">${B.map(x=>{const n=x.d+x.n;return `<div class="rcl"><b>${n||''}</b><div class="rst" style="height:${n/mx*86}px"><i style="height:${n?x.n/n*100:0}%;background:${C[2]}"></i><i style="flex:1;background:${C[0]}"></i></div><span>${x.l}</span></div>`}).join('')}</div>`))}
+ if(X.person&&!o.who)P.push(card('ผลงานรายผู้รับผิดชอบ (เรียงตามจำนวนเคสที่เสร็จ)',lgd+grp(c=>c.who||'ไม่ระบุผู้รับผิดชอบ','ผู้รับผิดชอบ',{sort:(x,y)=>stats(y[1]).d-stats(x[1]).d||y[1].length-x[1].length})));
+ if(X.tcat)P.push(card('Top '+N+' หมวดงานที่มีเคสมากที่สุด',lgd+grp(c=>c.cat,'หมวดงาน',{lim:N,rank:1})));
+ if(X.ttop)P.push(card('Top '+N+' หัวข้อเรื่องที่พบบ่อยที่สุด',lgd+grp(topic,'หัวข้อเรื่อง',{lim:N,rank:1})));
+ if(X.topic)P.push(card('สรุปตามหัวข้อเรื่องที่แจ้ง',lgd+grp(topic,'หัวข้อเรื่อง',{lim:10,other:1})));
+ if(X.rdept)P.push(card('สรุปตามแผนกผู้แจ้ง',lgd+grp(c=>c.dept,'แผนกผู้แจ้ง',{lim:10})));
+ if(X.pri)P.push(card('สรุปตามความเร่งด่วน',lgd+grp(c=>c.pri,'ความเร่งด่วน',{sort:(x,y)=>PO.indexOf(x[0])-PO.indexOf(y[0])})));
+ const lists=(X.done?tb(dn,'tb-d','เคสที่เสร็จสิ้นแล้ว'):'')+(X.pend?tb(pn,'tb-w','เคสที่ยังไม่เสร็จ (รอรับเรื่อง / กำลังดำเนินการ)'):'');
+ const sig=`<div class="sig"><div class="sg"><div class="sn">${esc(nm)}</div><div class="sl"></div><div>( ${esc(nm)||'.....................................'} )</div><b>ผู้จัดทำรายงาน</b>${tt?`<div style="font-size:11px;color:#51607A">${esc(tt)}</div>`:''}<span>วันที่ ${fD(dstr(Date.now()))}</span></div><div class="sg"><div class="sn"></div><div class="sl"></div><div>( ..................................... )</div><b>หัวหน้า${esc(cfg.dt)}</b><span>วันที่ ......../......../........</span></div></div>`;
+ $('#report').innerHTML=`<div class="rh"><div><h1>${o.title||'รายงานบันทึกเคสงานประจำวัน'}</h1><p>${esc(cfg.dt)}${o.who?' / เฉพาะ '+esc(o.who):''}</p></div><div class="rm">${o.title?'ช่วงเวลา ':'ประจำวันที่ '}${per}<br>พิมพ์เมื่อ ${new Date().toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'})}</div></div>${P.join('')}${lists?`<div class="pgb">${lists}${sig}</div>`:sig}`}
+const RSEC=[['sum','สรุปภาพรวม (ตัวเลข)'],['chart','กราฟวงกลมสถานะเคส'],['trend','กราฟแนวโน้มจำนวนเคส'],['person','ผลงานรายผู้รับผิดชอบ'],['cat','สรุปตามหมวดงานทั้งหมด'],['tcat','Top หมวดงานที่มีเคสมากที่สุด'],['ttop','Top หัวข้อเรื่องที่พบบ่อยที่สุด'],['rdept','สรุปตามแผนกผู้แจ้ง'],['pri','สรุปตามความเร่งด่วน'],['done','รายการเคสที่เสร็จสิ้นแล้ว'],['pend','รายการเคสที่ยังไม่เสร็จ']],
+ RDEF={day:'sum chart person cat ttop done pend',month:'sum chart trend person tcat ttop rdept pri',year:'sum chart trend person tcat ttop'},RP='it-case-log.rpt';let RK='day';
+function openRpt(){let sv={};try{sv=JSON.parse(localStorage.getItem(RP)||'{}')}catch(e){}
+ RK=sv.kind||'day';const cy=new Date().getFullYear(),yrs=[...new Set(S.map(c=>new Date(c.created).getFullYear()).concat(cy))].sort((a,b)=>b-a),nms=[...new Set(cfg.staff.concat(S.map(c=>c.who).filter(Boolean)))];
+ rbd.innerHTML=`<form onsubmit="event.preventDefault()"><h3>ออกรายงานสถิติ</h3>
+ <div class="w tabs">${[['day','รายวัน'],['month','รายเดือน'],['year','รายปี']].map(x=>`<button type="button" class="tab" data-k="${x[0]}" onclick="rbKind('${x[0]}')">${x[1]}</button>`).join('')}</div>
+ <label id="lbd">เลือกวันที่<input type="date" id="rd" value="${$('#f').value||dstr(Date.now())}"></label>
+ <label id="lbm">เลือกเดือน<input type="month" id="rm" value="${($('#f').value||dstr(Date.now())).slice(0,7)}"></label>
+ <label id="lby">เลือกปี (พ.ศ.)<select id="ry">${yrs.map(y=>`<option value="${y}">${y+543}</option>`).join('')}</select></label>
+ <label>ดูผลงานของ<select id="rw"><option value="">ทุกคน</option>${nms.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label>
+ <label>จำนวนอันดับ (Top)<select id="rn">${[3,5,10].map(n=>`<option${n==(sv.top||5)?' selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="w"><b>เลือกหัวข้อที่ต้องการในรายงาน</b></div>
+ <div class="w cks">${RSEC.map(x=>`<label class="ck"><input type="checkbox" id="rs_${x[0]}"> ${x[1]}</label>`).join('')}</div>
+ <div class="ib" id="rbi"></div><div class="le" id="rbe" style="grid-column:1/-1"></div>
+ <div class="fa"><button type="button" class="btn o" onclick="rbd.close()">ปิด</button><button type="button" class="btn" onclick="genRpt()">สร้างรายงาน / บันทึก PDF</button></div></form>`;
+ if(sv.who&&nms.includes(sv.who))$('#rw').value=sv.who;rbKind(RK,sv.kind==RK?sv.sec:null);rbd.showModal()}
+function rbKind(k,sec){RK=k;document.querySelectorAll('#rbd .tab').forEach(b=>b.classList.toggle('on',b.dataset.k==k));$('#lbd').hidden=k!='day';$('#lbm').hidden=k!='month';$('#lby').hidden=k!='year';
+ const set=sec||Object.fromEntries(RDEF[k].split(' ').map(x=>[x,1]));RSEC.forEach(x=>{$('#rs_'+x[0]).checked=!!set[x[0]]});
+ const old=S.reduce((m,c)=>Math.min(m,c.created),Infinity),nw=S.reduce((m,c)=>Math.max(m,c.created),0);
+ $('#rbi').textContent=S.length?`ข้อมูลที่มีในระบบตอนนี้ ${S.length} เคส ตั้งแต่ ${fD(dstr(old))} ถึง ${fD(dstr(nw))} (ข้อมูลที่ลบออกไปแล้วจะไม่ถูกนับในรายงานรายเดือนและรายปี)`:'ยังไม่มีข้อมูลในระบบ'}
+function genRpt(){const k=RK,g=id=>$('#'+id).value,sec={};RSEC.forEach(x=>{if($('#rs_'+x[0]).checked)sec[x[0]]=1});
+ if(!Object.keys(sec).length){$('#rbe').textContent='กรุณาเลือกหัวข้ออย่างน้อย 1 รายการ';return}
+ let from,to,per,ttl;
+ if(k=='day'){from=to=g('rd');per=from&&fD(from);ttl='รายงานสรุปเคสงานประจำวัน'}
+ else if(k=='month'){const m=g('rm');from=m+'-01';to=m+'-31';per=m&&new Date(from+'T00:00').toLocaleDateString('th-TH',{month:'long',year:'numeric'});ttl='รายงานสรุปเคสงานประจำเดือน'}
+ else{const y=g('ry');from=y+'-01-01';to=y+'-12-31';per='ปี พ.ศ. '+(+y+543);ttl='รายงานสรุปเคสงานประจำปี'}
+ if(!per){$('#rbe').textContent='กรุณาเลือกช่วงเวลา';return}
+ $('#rbe').textContent='';const w=g('rw'),top=+g('rn'),L=S.filter(c=>{const d=dstr(c.created);return d>=from&&d<=to&&(!w||c.who==w)});
+ try{localStorage.setItem(RP,JSON.stringify({kind:k,sec,top,who:w}))}catch(e){}
+ build({L,per,title:ttl,kind:k,sec,top,who:w,from});print()}
+addEventListener('beforeprint',()=>build(lastO));
+function checkAlerts(){if(document.body.classList.contains('lock')||document.querySelector('dialog[open]'))return;
+ const L=S.filter(c=>od(c)&&!c.ack);if(!L.length)return;
+ al.innerHTML=`<div class="dp"><h3 style="color:var(--red)">แจ้งเตือน: เคสเกิน ${LIM} ชั่วโมงยังไม่สำเร็จ</h3><div class="cl">${L.map(c=>`<div class="ci"><b>${c.no}</b> ${esc(c.title)}<small>ผ่านมาแล้ว ${dur(Date.now()-c.created)}, ผู้รับผิดชอบ ${esc(c.who||'-')}</small></div>`).join('')}</div><div class="fa"><button class="btn" onclick="ackAl()">รับทราบ</button></div></div>`;
+ al.dataset.ids=L.map(c=>c.id).join(',');al.showModal()}
+function ackAl(){const ids=al.dataset.ids.split(',');S.forEach(c=>{if(ids.includes(c.id))c.ack=true});save();al.close();render()}
+function showCarry(){const L=carry();if(!L.length)return;
+ const pc=['ด่วน','สูง','ปานกลาง','ต่ำ'].map(p=>[p,L.filter(c=>c.pri==p).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ');
+ cy.innerHTML=`<div class="dp"><h3>เคสค้างข้ามวัน ${L.length} รายการ</h3><p>ยังไม่เสร็จและค้างมาจากวันก่อนหน้า (ความเร่งด่วน: ${pc})</p><div class="cl">${L.map(c=>`<div class="ci"><b>${c.no}</b> ${esc(c.title)}<small>แจ้งเมื่อ ${fD(dstr(c.created))} ค้างมา ${Math.round((sd(Date.now())-sd(c.created))/864e5)} วัน, สถานะ ${ST[c.status]}, ผู้รับผิดชอบ ${esc(c.who||'-')}</small></div>`).join('')}</div><div class="fa"><button class="btn o" onclick="seeCarry()">ดูในรายการ</button><button class="btn" onclick="ackCarry()">รับทราบ</button></div></div>`;cy.showModal()}
+function seeCarry(){const L=carry();if(L.length)$('#f').value=dstr(L[0].created);F.st='all';cy.close();render()}
+function ackCarry(){carry().forEach(c=>c.ack=true);save();cy.close();render()}
+const RETM=3,cut=()=>{const d=new Date(sd(Date.now()));d.setMonth(d.getMonth()-RETM);return +d},exp=()=>S.filter(c=>c.created<cut());let chain=false,CM=new Date();
+const hs=c=>c.hist||[[0,c.created]].concat(c.started?[[1,c.started]]:[],c.done?[[2,c.done]]:[]);
+const sh=(c,t)=>dstr(t)==dstr(c.created)?fT(t):new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function showHist(id){const c=S.find(x=>x.id==id),h=hs(c),C=['#B86E00','#2450D6','#1B7F55'],f=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ hdlg.innerHTML=`<div class="dp"><h3>ประวัติสถานะ ${c.no}</h3><p>${esc(c.title)}</p><ol class="tl">${h.map((x,i)=>`<li style="--c:${C[x[0]]}"><b>${i?'เปลี่ยนเป็น '+ST[x[0]]:'แจ้งเคส ('+ST[x[0]]+')'}</b><small>${f(x[1])}${x[2]?'<br>โดย '+esc(x[2]):''}${i?'<br>อยู่ในสถานะ '+ST[h[i-1][0]]+' นาน '+dur(x[1]-h[i-1][1]):''}${i==h.length-1&&x[0]<2?'<br>ขณะนี้ผ่านมา '+dur(Date.now()-x[1])+' แล้ว':''}</small></li>`).join('')}</ol>${c.status==2?`<p>รวมตั้งแต่แจ้งจนเสร็จ ${dur(c.done-c.created)}</p>`:''}<div class="fa"><button class="btn o" onclick="hdlg.close()">ปิด</button></div></div>`;hdlg.showModal()}
+const MK='it-case-log.mail',EN=['Pending','In progress','Completed'];
+const durE=ms=>{if(ms<6e4)return Math.max(0,Math.round(ms/1e3))+' sec';const m=Math.round(ms/6e4),h=Math.floor(m/60);return h?h+' hr'+(m%60?' '+m%60+' min':''):m+' min'};
+const fE=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function mailData(){const L=S.filter(inR).sort((a,b)=>a.created-b.created),s=stats(L),f=$('#f').value,t=$('#t').value,per=f==t?fE(f):fE(f)+' to '+fE(t),nm=CU?CU.name:'',tt=CU?CU.title:'',pn=L.filter(c=>c.status<2).sort((x,y)=>od(y)-od(x)||x.created-y.created);
+ const pl=pn.slice(0,8).map((c,i)=>`${i+1}. ${c.no} - ${c.title} (${EN[c.status]}${od(c)?', overdue':''}; assigned to ${c.who||'unassigned'})`).join('\n'),more=pn.length>8?'\n\n...and '+(pn.length-8)+' more (please refer to the attached report)':'';
+ return{sub:'Daily '+cfg.den+' Case Report - '+per,
+ body:`Dear Sir/Madam,\n\nPlease find attached the ${cfg.den} case report for ${per}.\n\nSummary\n- Total cases: ${s.n}\n- Completed: ${s.d} (${s.n?Math.round(s.d/s.n*100):0}%)\n- In progress: ${s.p}\n- Pending: ${s.w}\n- Overdue (over ${LIM} hours): ${s.o}\n- Average resolution time: ${s.d?durE(s.avg):'-'}\n${pn.length?`\nOutstanding cases\n${pl}${more}\n`:''}\nThe full details are provided in the attached PDF report.\n\nShould you have any questions, please do not hesitate to contact us.\n\nYours faithfully,\n${nm?nm+'\n':''}${tt?tt+'\n':''}${cfg.den}`}}
+function richHtml(tx){const st='font-family:Arial,Helvetica,sans-serif;font-size:14pt;line-height:1.5;color:#000000',isL=l=>/^(- |\d+\. )/.test(l.trim()),out=[];
+ tx.replace(/\r/g,'').trim().split(/\n\s*\n/).forEach(b=>{const G=[];
+  b.split('\n').filter(l=>l.trim()!=='').forEach(l=>{const k=isL(l)?'l':'p',g=G[G.length-1];if(g&&g.k==k)g.v.push(l);else G.push({k,v:[l]})});
+  G.forEach((g,i)=>{if(g.k=='l'){const o=/^\d/.test(g.v[0].trim())?'ol':'ul';out.push(`<${o} style="${st};margin:0 0 12pt 0;padding-left:28px">${g.v.map(l=>`<li style="${st}">${esc(l.trim().replace(/^(- |\d+\. )/,''))}</li>`).join('')}</${o}>`)}
+   else{const h=g.v.length==1&&G[i+1]&&G[i+1].k=='l';out.push(`<p style="${st};margin:0 0 ${h?'4pt':'12pt'} 0">${h?'<b>':''}${g.v.map(esc).join('<br>')}${h?'</b>':''}</p>`)}})});
+ return `<div style="${st}">`+out.join('')+'</div>'}
+async function copyRich(){const tx=$('#mbd').value,h=richHtml(tx);
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([tx],{type:'text/plain'})})]);return true}
+ catch(e){try{const d=document.createElement('div');d.contentEditable=true;d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=h;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');s.removeAllRanges();d.remove();return !!ok}catch(x){return false}}}
+function mmsg(t,ok){const x=$('#mle');x.textContent=t;x.style.color=ok?'var(--green)':'var(--red)'}
+function go(u){location.href=u}
+function openMail(){const m=mailData();let sv={};try{sv=JSON.parse(localStorage.getItem(MK)||'{}')}catch(e){}
+ ml.innerHTML=`<form onsubmit="event.preventDefault()"><h3>ส่งรายงานทางอีเมล</h3>
+ <label class="w">ถึง (หลายคนคั่นด้วยเครื่องหมายจุลภาค)<input id="mto" value="${esc(sv.to)}" placeholder="boss@company.com" autocomplete="off"></label>
+ <label class="w">สำเนา (Cc)<input id="mcc" value="${esc(sv.cc)}" autocomplete="off"></label>
+ <label class="w">หัวข้อ (Subject)<input id="msb" value="${esc(m.sub)}"></label>
+ <label class="w">เนื้อหา (ภาษาอังกฤษแบบทางการ แก้ไขได้)<textarea id="mbd" rows="12" style="font:14pt/1.5 Arial,Helvetica,sans-serif">${esc(m.body)}</textarea></label>
+ <label class="ck w"><input id="mpl" type="checkbox"> ใส่เนื้อหาในลิงก์เลย (ข้อความธรรมดา ปรับขนาดตัวอักษรไม่ได้)</label>
+ <div class="ib">ตัวอักษร Arial 14 pt ใช้ได้เมื่อวางเนื้อหา: ทุกครั้งที่กด "3. เปิดโปรแกรมอีเมล" (หรือ Gmail / Outlook เว็บ) ระบบจะคัดลอกเนื้อหาแบบจัดรูปแบบไว้ให้ เมื่ออีเมลเปิดขึ้น ให้กด Ctrl+V ในช่องเนื้อหา แล้วแนบไฟล์ PDF ก่อนส่ง</div>
+ <div class="le" id="mle" style="grid-column:1/-1"></div>
+ <div class="fa"><button type="button" class="btn o" onclick="build();print()">1. บันทึกรายงานเป็น PDF</button><button type="button" class="btn o" onclick="copyMail()">2. คัดลอกเนื้อหา (14 pt)</button></div>
+ <div class="fa"><button type="button" class="btn" onclick="sendMail('m')">3. เปิดโปรแกรมอีเมล</button><button type="button" class="btn o" onclick="sendMail('g')">Gmail</button><button type="button" class="btn o" onclick="sendMail('o')">Outlook เว็บ</button><button type="button" class="btn o" onclick="ml.close()">ปิด</button></div></form>`;ml.showModal()}
+async function sendMail(k){const g=id=>$('#'+id).value.trim(),sp=v=>v.split(/[,;\s]+/).filter(Boolean),to=sp(g('mto')),cc=sp(g('mcc')),bad=to.concat(cc).find(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+ if(bad)return mmsg('รูปแบบอีเมลไม่ถูกต้อง: '+bad);
+ try{localStorage.setItem(MK,JSON.stringify({to:to.join(', '),cc:cc.join(', ')}))}catch(e){}
+ const pl=$('#mpl').checked,ok=pl?false:await copyRich(),e=encodeURIComponent,sb=e(g('msb')),bd=pl?'&body='+e($('#mbd').value.replace(/\r?\n/g,'\r\n')):'',T=to.join(','),C=cc.join(',');
+ const note=pl?' กรุณาแนบไฟล์ PDF ก่อนส่ง':ok?' เนื้อหา (14 pt) ถูกคัดลอกไว้แล้ว กด Ctrl+V ในอีเมลเพื่อวาง และแนบไฟล์ PDF ก่อนส่ง':' คัดลอกเนื้อหาอัตโนมัติไม่สำเร็จ กรุณากด "2. คัดลอกเนื้อหา" แล้ววางในอีเมล และแนบไฟล์ PDF ก่อนส่ง';
+ if(k=='g'){window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+e(T)+'&cc='+e(C)+'&su='+sb+bd,'_blank','noopener');return mmsg('เปิด Gmail ในแท็บใหม่แล้ว'+note,pl||ok)}
+ if(k=='o'){window.open('https://outlook.office.com/mail/deeplink/compose?to='+e(T)+'&cc='+e(C)+'&subject='+sb+bd,'_blank','noopener');return mmsg('เปิด Outlook เว็บในแท็บใหม่แล้ว'+note,pl||ok)}
+ const u='mailto:'+T+'?subject='+sb+(C?'&cc='+e(C):'')+bd;
+ mmsg(pl&&u.length>2000?'เนื้อหายาว บางโปรแกรมอีเมลอาจตัดข้อความ ถ้าไม่ครบให้เอาเครื่องหมายถูกออก แล้วใช้การวางเนื้อหาแทน':'กำลังเปิดโปรแกรมอีเมล'+note,pl||ok);go(u)}
+async function copyMail(){const ok=await copyRich();mmsg(ok?'คัดลอกเนื้อหา (14 pt) แล้ว กด Ctrl+V ในอีเมลเพื่อวาง':'คัดลอกไม่สำเร็จ กรุณาเลือกข้อความในช่องเนื้อหาแล้วกด Ctrl+C',ok)}
+const CK='it-case-log.cfg';let cfg={dt:'แผนกช่าง',den:'Engineering Department',staff:[],seeded:false};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}
+const cfgSave=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
+if(!cfg.seeded){cfg.staff=[...new Set(cfg.staff.concat(S.map(c=>c.who).filter(Boolean)))];cfg.seeded=true;cfgSave()}
+const pfx=()=>cfg.den.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'CASE';
+const topic=c=>{const t=c.title.trim(),m=SUG.filter(x=>t.startsWith(x[0])).sort((a,b)=>b[0].length-a[0].length)[0];return m?m[0]:t};
+function addNm(n){n=(n||'').trim();if(n&&!cfg.staff.includes(n)){cfg.staff.push(n);cfgSave()}}
+function fillStf(v){const w=$('#who'),cur=v!==undefined?v:w.value,L=cfg.staff.slice();if(cur&&!L.includes(cur))L.push(cur);w.innerHTML='<option value="">- เลือกผู้รับผิดชอบ -</option>'+L.map(x=>`<option>${esc(x)}</option>`).join('');w.value=cur||''}
+function qAdd(){$('#qa').hidden=false;$('#qn').focus()}
+function qCancel(){$('#qn').value='';$('#qa').hidden=true}
+function qSave(){const v=$('#qn').value.trim();if(!v)return;addNm(v);fillStf(v);qCancel()}
+function applyDept(){document.title='บันทึกเคสงานประจำวัน '+cfg.dt;document.querySelectorAll('.mk').forEach(x=>x.textContent=pfx());document.querySelectorAll('.eyebrow').forEach(x=>x.textContent=cfg.den.replace(/\s*Department$/i,'').toUpperCase()+' SERVICE DESK');$('#hn').textContent='บันทึกเคสงาน '+cfg.dt;$('#ln').innerHTML='ระบบบันทึก<em>เคสงาน</em><br>'+esc(cfg.dt)}
+function drawStl(){$('#stl').innerHTML=cfg.staff.length?cfg.staff.map((n,i)=>{const k=S.filter(c=>c.who==n&&c.status<2).length;return `<span class="chp">${esc(n)}${k?` <i>${k} เคสค้าง</i>`:''}<button title="ลบ" onclick="delStaff(${i})">×</button></span>`}).join(''):'<p class="inf">ยังไม่มีรายชื่อ</p>'}
+function openSet(){const ad=isAd();sdlg.innerHTML=`<div class="dp"><h3>ตั้งค่า</h3>
+ <div class="sec"><b>รายชื่อผู้รับผิดชอบเคส</b><p>ผู้รับผิดชอบเคส (ช่าง) แยกจากผู้ใช้งานระบบ เพิ่มไว้เลือกตอนบันทึกเคส</p><div class="ar"><input id="nsf" placeholder="เช่น ช่างสมชาย" autocomplete="off" onkeydown="if(event.key=='Enter'){event.preventDefault();addStaff()}"><button class="btn" onclick="addStaff()">+ เพิ่ม</button></div><div class="chs" id="stl"></div></div>
+ ${ad?`<div class="sec"><b>ผู้ใช้งานระบบ (บัญชีที่ล็อกอินได้)</b><p>แต่ละคนมีชื่อผู้ใช้และรหัสผ่านของตัวเอง ชื่อและตำแหน่งในโปรไฟล์จะขึ้นเป็นผู้จัดทำรายงาน</p><div class="chs" id="ul"></div><div class="ar"><input id="an" placeholder="ชื่อ-นามสกุล" autocomplete="off"><input id="at" placeholder="ตำแหน่ง" autocomplete="off"></div><div class="ar"><input id="au" placeholder="ชื่อผู้ใช้ (ภาษาอังกฤษ)" autocomplete="off"><input id="ap" type="password" placeholder="รหัสผ่านเริ่มต้น" autocomplete="new-password"><select id="ar"><option value="staff">ผู้ใช้งาน</option><option value="admin">ผู้ดูแลระบบ</option></select></div><div class="ar"><button class="btn" onclick="addUser()">+ เพิ่มผู้ใช้</button></div><div class="le" id="uae"></div></div>
+ <div class="sec"><b>ชื่อแผนก</b><div class="ar"><input id="dtt" value="${esc(cfg.dt)}" placeholder="ภาษาไทย"><input id="dte" value="${esc(cfg.den)}" placeholder="English"></div></div>`:''}
+ <div class="sec"><b>สำรองและกู้คืนข้อมูล</b><p>ไฟล์สำรอง (JSON) เก็บเคสและรายชื่อผู้รับผิดชอบ ไม่รวมรหัสผ่านของผู้ใช้</p><div class="ar"><button class="btn o" onclick="backupJSON()">สำรองข้อมูล (JSON)</button>${ad?`<button class="btn o" onclick="document.getElementById('rf').click()">กู้คืนจากไฟล์</button><input id="rf" type="file" accept=".json,application/json" hidden onchange="restoreJSON(this)">`:''}</div><div class="le" id="bke"></div></div>
+ <div class="fa"><button class="btn o" onclick="sdlg.close()">ปิด</button>${ad?'<button class="btn" onclick="saveSet()">บันทึกชื่อแผนก</button>':''}</div></div>`;drawStl();if(ad)drawUl();sdlg.showModal()}
+function addStaff(){const v=$('#nsf').value.trim();if(!v)return;addNm(v);$('#nsf').value='';drawStl();$('#nsf').focus()}
+function delStaff(i){if(confirm('ลบ "'+cfg.staff[i]+'" ออกจากรายชื่อ? เคสเดิมที่ระบุชื่อนี้ไว้จะไม่ถูกลบ')){cfg.staff.splice(i,1);cfgSave();drawStl()}}
+function saveSet(){if(!isAd())return;cfg.dt=$('#dtt').value.trim()||'แผนกช่าง';cfg.den=$('#dte').value.trim()||'Engineering Department';cfgSave();applyDept();sdlg.close();render()}
+function bnr(){const E=exp();if(E.length)return `<div class="bn"><span><b>มีข้อมูลเก่าเกิน ${RETM} เดือน ${E.length} เคส</b> กรุณาสำรองข้อมูลและลบข้อมูลเก่า มิฉะนั้นจะเปิดเคสใหม่ไม่ได้${E.some(c=>c.status<2)?' (มีเคสค้าง ต้องปิดงานให้สำเร็จก่อนจึงจะลบได้)':''}</span><button class="btn" style="background:var(--red)" onclick="showRetention()">จัดการข้อมูลเก่า</button></div>`;
+ const old=S.reduce((m,c)=>Math.min(m,c.created),Infinity);let w='';
+ if(isFinite(old)){const ex=new Date(sd(old));ex.setMonth(ex.getMonth()+RETM);const left=Math.ceil((ex-sd(Date.now()))/864e5);
+  if(left<=14)w=`<div class="bn" style="background:var(--amberbg);border-color:#EAD9A6;color:#7A5A12"><span><b>อีก ${Math.max(left,0)} วัน ข้อมูลเก่าที่สุดจะครบ ${RETM} เดือน</b> ควรสำรองข้อมูลไว้ล่วงหน้า</span><button class="btn" onclick="backupJSON()">สำรองข้อมูล (JSON)</button></div>`}
+ return w+`<p class="inf">เก็บข้อมูลย้อนหลัง ${RETM} เดือน (ตั้งแต่ ${fD(dstr(cut()))}) ครบกำหนดต้องสำรองข้อมูลแล้วลบข้อมูลเก่า</p>`}
+function applyMe(){$('#me').innerHTML=`<i>${esc(CU.name.trim().charAt(0)||'?')}</i><span>${esc(CU.name)}<small>${esc(CU.title||(CU.role=='admin'?'ผู้ดูแลระบบ':'ผู้ใช้งาน'))}</small></span>`}
+function openMe(){mdlg.innerHTML=`<form onsubmit="event.preventDefault()"><h3>โปรไฟล์ของฉัน</h3>
+ <label class="w">ชื่อ-นามสกุล (แสดงเป็นผู้จัดทำรายงานและในอีเมล)<input id="mn" value="${esc(CU.name)}"></label>
+ <label class="w">ตำแหน่ง<input id="mt" value="${esc(CU.title)}" placeholder="เช่น หัวหน้าช่าง"></label>
+ <label>ชื่อผู้ใช้<input value="${esc(CU.user)}" disabled></label><label>สิทธิ์<input value="${CU.role=='admin'?'ผู้ดูแลระบบ (admin)':'ผู้ใช้งาน'}" disabled></label>
+ <div class="w"><b>เปลี่ยนรหัสผ่าน</b> (เว้นว่างถ้าไม่เปลี่ยน)</div>
+ <label>รหัสผ่านปัจจุบัน<input id="m0" type="password" autocomplete="current-password"></label><label>รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)<input id="m1" type="password" autocomplete="new-password"></label>
+ <div class="le" id="mpe" style="grid-column:1/-1"></div>
+ <div class="fa"><button type="button" class="btn o" onclick="mdlg.close()">ปิด</button><button type="button" class="btn" onclick="saveMe()">บันทึกโปรไฟล์</button></div></form>`;mdlg.showModal()}
+async function saveMe(){const n=$('#mn').value.trim(),p0=$('#m0').value,p1=$('#m1').value,e=t=>{$('#mpe').textContent=t};
+ if(!n)return e('กรุณากรอกชื่อ-นามสกุล');
+ if(p1){if(p1.length<6)return e('รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร');if(await H(p0,CU.s)!=CU.h)return e('รหัสผ่านปัจจุบันไม่ถูกต้อง');CU.h=await H(p1,CU.s)}
+ CU.name=n;CU.title=$('#mt').value.trim();usave();applyMe();mdlg.close();render()}
+function drawUl(){$('#ul').innerHTML=U.map(u=>`<span class="chp">${esc(u.name)} <i>${esc(u.user)} / ${u.role=='admin'?'admin':'ผู้ใช้'}</i><button class="rs" title="รีเซ็ตรหัสผ่าน" onclick="rstUser('${u.id}')">รีเซ็ตรหัส</button>${u.id!=CU.id?`<button title="ลบ" onclick="delUser('${u.id}')">×</button>`:''}</span>`).join('')}
+async function addUser(){if(!isAd())return;const g=id=>$('#'+id).value.trim(),e=t=>{$('#uae').style.color='var(--red)';$('#uae').textContent=t},nm=g('an'),un=g('au').toLowerCase(),pw=$('#ap').value;
+ if(!nm)return e('กรุณากรอกชื่อ-นามสกุล');if(!/^[a-z0-9._-]{3,}$/.test(un))return e('ชื่อผู้ใช้ต้องเป็นภาษาอังกฤษหรือตัวเลข อย่างน้อย 3 ตัว');if(U.some(x=>x.user==un))return e('ชื่อผู้ใช้นี้มีอยู่แล้ว');if(pw.length<6)return e('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
+ const r=await mkUser({user:un,name:nm,title:g('at'),role:$('#ar').value},pw);['an','at','au','ap'].forEach(i=>$('#'+i).value='');drawUl();
+ $('#uae').style.color='var(--green)';$('#uae').textContent='เพิ่ม '+nm+' แล้ว รหัสกู้คืนของผู้ใช้ (จดให้เขาเก็บไว้) คือ '+fmt4(r.rc)}
+async function rstUser(id){const u=U.find(x=>x.id==id);if(!isAd()||!u)return;const p=prompt('ตั้งรหัสผ่านใหม่ให้ '+u.name+' (อย่างน้อย 6 ตัวอักษร)');if(p===null)return;if(p.length<6)return alert('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
+ const rc=rnd(12);u.h=await H(p,u.s);u.rh=await H(rc,u.s);usave();alert('รีเซ็ตรหัสผ่านของ '+u.name+' แล้ว\nรหัสกู้คืนใหม่: '+fmt4(rc)+'\n(จดให้ผู้ใช้เก็บไว้)')}
+function delUser(id){const u=U.find(x=>x.id==id);if(!isAd()||!u||u.id==CU.id)return;if(u.role=='admin'&&U.filter(x=>x.role=='admin').length<2)return alert('ต้องมีผู้ดูแลระบบอย่างน้อย 1 คน');
+ if(confirm('ลบผู้ใช้ '+u.name+' ออกจากระบบ? เคสที่เขาบันทึกไว้จะไม่ถูกลบ')){U=U.filter(x=>x.id!=id);usave();drawUl()}}
+function backupJSON(){const o={app:'case-log',v:1,at:new Date().toISOString(),cases:S,staff:cfg.staff,dept:{dt:cfg.dt,den:cfg.den}},a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='case-log-backup-'+dstr(Date.now())+'.json';a.click();
+ const x=$('#bke');if(x){x.style.color='var(--green)';x.textContent='สำรองข้อมูลแล้ว ('+S.length+' เคส)'}}
+function restoreJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(r.result);r.readAsText(f);inp.value=''}
+function importData(tx){if(!isAd())return;const m=t=>{const x=$('#bke');if(x){x.style.color='var(--red)';x.textContent=t}};let o;try{o=JSON.parse(tx)}catch(e){return m('ไฟล์ไม่ถูกต้อง')}
+ if(!o||o.app!='case-log'||!Array.isArray(o.cases))return m('ไม่ใช่ไฟล์สำรองของระบบนี้');
+ const ids=new Set(S.map(c=>c.id)),nw=o.cases.filter(c=>c&&c.id&&c.title&&[0,1,2].includes(c.status)&&typeof c.created=='number'&&!ids.has(c.id)),sk=o.cases.length-nw.length;
+ if(!confirm('กู้คืน '+nw.length+' เคสจากไฟล์สำรอง (ข้าม '+sk+' เคสที่มีอยู่แล้วหรือข้อมูลไม่สมบูรณ์)?'))return;
+ S.push(...nw);(o.staff||[]).forEach(addNm);save();render();const x=$('#bke');if(x){x.style.color='var(--green)';x.textContent='กู้คืนแล้ว '+nw.length+' เคส (ข้าม '+sk+')'}}
+function expCSV(L,name){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',dt=t=>t?new Date(t).toLocaleString('th-TH'):'';
+ const R=[['เลขเคส','วันที่แจ้ง','เวลาแจ้ง','เรื่อง','ผู้แจ้ง','แผนก','หมวด','ความเร่งด่วน','ผู้รับผิดชอบ','สถานะ','เวลาเสร็จ','ระยะเวลา','ประวัติสถานะ','หมายเหตุ']].concat(L.slice().sort((a,b)=>a.created-b.created).map(c=>[c.no,fD(dstr(c.created)),fT(c.created),c.title,c.req,c.dept,c.cat,c.pri,c.who,ST[c.status],dt(c.done),c.done?dur(c.done-c.created):'',hs(c).map(h=>ST[h[0]]+' '+new Date(h[1]).toLocaleString('th-TH')).join(' | '),c.note]));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+R.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='it-cases-'+name+'-'+dstr(Date.now())+'.csv';a.click()}
+function showRetention(){const E=exp();if(!E.length)return false;const P=E.filter(c=>c.status<2),ad=isAd();
+ rt.innerHTML=`<div class="dp"><h3 style="color:var(--red)">ข้อมูลเก่าเกิน ${RETM} เดือน ${E.length} เคส</h3><p>ครบทุก ${RETM} เดือนต้องสำรองข้อมูลก่อน แล้วลบข้อมูลเก่าออก ถ้ายังไม่ลบ จะเปิดเคสใหม่ไม่ได้</p>${ad?'':'<div class="wb">การลบข้อมูลทำได้เฉพาะผู้ดูแลระบบ (admin) กรุณาแจ้งผู้ดูแลระบบ</div>'}${P.length?`<div class="wb"><b>มีเคสค้าง ${P.length} รายการ</b> ต้องดำเนินการให้สำเร็จทั้งหมดก่อน จึงจะลบข้อมูลได้</div><div class="cl">${P.map(c=>`<div class="ci"><b>${c.no}</b> ${esc(c.title)}<small>แจ้งเมื่อ ${fD(dstr(c.created))}, สถานะ ${ST[c.status]}, ผู้รับผิดชอบ ${esc(c.who||'-')}</small></div>`).join('')}</div>`:''}<div class="ar"><button class="btn o" onclick="backupJSON();$('#xk').checked=true;rtb()">สำรองข้อมูลทั้งหมด (JSON)</button><button class="btn o" onclick="expCSV(exp(),'old');$('#xk').checked=true;rtb()">Export ข้อมูลเก่า (CSV)</button></div><label class="ck"><input type="checkbox" id="xk" onchange="rtb()"> ฉันสำรองข้อมูลเก็บไว้แล้ว</label><div class="fa"><button class="btn o" onclick="rt.close()">ปิด</button><button class="btn" id="xd" style="background:var(--red)" disabled onclick="purge()">ลบข้อมูลเก่า ${E.length} เคส</button></div></div>`;
+ rt.showModal();return true}
+function rtb(){$('#xd').disabled=!isAd()||!$('#xk').checked||exp().some(c=>c.status<2)}
+function purge(){if(!isAd())return;const E=exp();if(E.some(c=>c.status<2))return;if(!confirm('ยืนยันลบข้อมูลเก่า '+E.length+' เคสถาวร? ย้อนกลับไม่ได้'))return;S=S.filter(c=>!E.includes(c));save();rt.close();render()}
+function openCal(){CM=new Date($('#f').value+'T00:00');CM.setDate(1);drawCal();cald.showModal()}
+function mv(n){CM.setMonth(CM.getMonth()+n);drawCal()}
+function goDay(k){$('#f').value=$('#t').value=k;F.st='all';cald.close();render()}
+function goAll(){$('#f').value=dstr(S.reduce((a,c)=>Math.min(a,c.created),Date.now()));$('#t').value=dstr(Date.now());F.st='all';cald.close();render()}
+function drawCal(){const y=CM.getFullYear(),m=CM.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=dstr(Date.now()),sel=$('#f').value==$('#t').value?$('#f').value:'',by={};
+ S.forEach(c=>{const d=dstr(c.created);(by[d]=by[d]||[]).push(c)});
+ let cells='<i></i>'.repeat(first);
+ for(let d=1;d<=n;d++){const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),L=by[k]||[],p=L.filter(c=>c.status<2).length;
+  cells+=`<button class="dy${k==td?' td':''}${k==sel?' sl':''}${L.length?(p?' hp':' hd'):''}"${k>td?' disabled':''} onclick="goDay('${k}')">${d}<small>${L.length?L.length+' เคส':''}</small></button>`}
+ cald.innerHTML=`<div class="dp"><div class="cm"><button class="btn o" onclick="mv(-1)">‹</button><h3>${CM.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</h3><button class="btn o" onclick="mv(1)">›</button></div><div class="cg">${['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<b>${x}</b>`).join('')}${cells}</div><p class="inf"><span class="lk g"></span>เสร็จครบทุกเคส<span class="lk a"></span>มีเคสค้าง กรอบเขียวคือวันนี้ กดวันที่เพื่อดูเคสของวันนั้น</p><div class="fa"><button class="btn o" onclick="goAll()">ดูทั้งหมดที่เก็บไว้</button><button class="btn o" onclick="cald.close()">ปิด</button></div></div>`}
+const AK='it-case-log.auth',UK='it-case-log.users',LK='it-case-log.lastuser',rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
+let A=null,U=[],CU=null,pendU=null;try{A=JSON.parse(localStorage.getItem(AK))}catch(e){}try{U=JSON.parse(localStorage.getItem(UK)||'[]')}catch(e){}
+const usave=()=>{try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}};
+if(!U.length&&A&&A.h){U=[{id:'u'+Date.now(),user:'admin',name:'ผู้ดูแลระบบ',title:'',role:'admin',s:A.s,h:A.h,rh:A.rh}];usave();try{localStorage.setItem(LK,'admin')}catch(e){}}
+async function H(s,salt){const t=salt+s;try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const ch of t)h=(h*33)^ch.charCodeAt(0);return'f'+(h>>>0).toString(16)}}
+const err=t=>{$('#le').textContent=t},isAd=()=>!!CU&&CU.role=='admin',fmt4=rc=>rc.match(/.{4}/g).join('-');
+function lgv(m,x){$('#lg').hidden=false;document.body.classList.add('lock');
+ const pw=(a,b)=>`<input id="p1" type="password" placeholder="${a}" autocomplete="new-password"><input id="p2" type="password" placeholder="${b}" autocomplete="new-password">`;let lu='';try{lu=esc(localStorage.getItem(LK)||'')}catch(e){}
+ const T={
+ setup:`<h2>เริ่มต้นใช้งาน</h2><p>สร้างบัญชีผู้ดูแลระบบคนแรก ชื่อและตำแหน่งนี้จะใช้เป็นผู้จัดทำรายงาน</p><input id="un" placeholder="ชื่อ-นามสกุล" autocomplete="off"><input id="ut" placeholder="ตำแหน่ง เช่น หัวหน้าช่าง" autocomplete="off"><input id="uu" placeholder="ชื่อผู้ใช้ (ภาษาอังกฤษ) เช่น somchai" autocomplete="username">${pw('รหัสผ่าน (อย่างน้อย 6 ตัว)','ยืนยันรหัสผ่าน')}<button class="btn" onclick="doSet()">สร้างบัญชี</button>`,
+ login:`<h2>เข้าสู่ระบบ</h2><p>ระบบบันทึกเคสงาน ${esc(cfg.dt)}</p><input id="uu" placeholder="ชื่อผู้ใช้" value="${lu}" autocomplete="username"><input id="p1" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"><button class="btn" onclick="doLogin()">เข้าสู่ระบบ</button><a onclick="lgv('reset')">ลืมรหัสผ่าน? รีเซ็ตด้วยรหัสกู้คืน</a>`,
+ reset:`<h2>รีเซ็ตรหัสผ่าน</h2><p>กรอกชื่อผู้ใช้และรหัสกู้คืนของคุณ แล้วตั้งรหัสผ่านใหม่ (ถ้าไม่มีรหัสกู้คืน ให้ผู้ดูแลระบบรีเซ็ตให้)</p><input id="uu" placeholder="ชื่อผู้ใช้" value="${lu}" autocomplete="username"><input id="rc" placeholder="รหัสกู้คืน XXXX-XXXX-XXXX" autocomplete="off">${pw('รหัสผ่านใหม่','ยืนยันรหัสผ่านใหม่')}<button class="btn" onclick="doReset()">รีเซ็ตรหัสผ่าน</button><a onclick="lgv('login')">กลับไปหน้าเข้าสู่ระบบ</a><a onclick="doWipe()" style="color:var(--red)">ล้างข้อมูลทั้งหมดและเริ่มใหม่ (ลบเคสและบัญชีทั้งหมด)</a>`,
+ code:`<h2>จดรหัสกู้คืนเก็บไว้</h2><p>ใช้รีเซ็ตรหัสผ่านเมื่อลืม รหัสนี้แสดงครั้งเดียวเท่านั้น</p><div class="rc">${x}</div><button class="btn" onclick="enter(pendU)">จดแล้ว เข้าสู่ระบบ</button>`}[m];
+ $('#lg .lc').innerHTML=T+'<div class="le" id="le"></div>';const i=(m=='login'&&lu)?$('#p1'):$('#lg input');if(i)i.focus()}
+async function mkUser(o,pw){const s=rnd(10),rc=rnd(12),u={id:'u'+Date.now()+Math.floor(Math.random()*999),user:o.user,name:o.name,title:o.title||'',role:o.role,s,h:await H(pw,s),rh:await H(rc,s)};U.push(u);usave();return{u,rc}}
+async function doSet(){const g=id=>$('#'+id).value.trim(),nm=g('un'),un=g('uu').toLowerCase(),a=$('#p1').value;
+ if(!nm)return err('กรุณากรอกชื่อ-นามสกุล');if(!/^[a-z0-9._-]{3,}$/.test(un))return err('ชื่อผู้ใช้ต้องเป็นภาษาอังกฤษหรือตัวเลข อย่างน้อย 3 ตัว');
+ if(a.length<6)return err('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');if(a!=$('#p2').value)return err('รหัสผ่านสองช่องไม่ตรงกัน');
+ const r=await mkUser({user:un,name:nm,title:g('ut'),role:'admin'},a);pendU=r.u.id;lgv('code',fmt4(r.rc))}
+async function doLogin(){const un=$('#uu').value.trim().toLowerCase(),u=U.find(x=>x.user==un);if(!u||(await H($('#p1').value,u.s))!=u.h)return err('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');enter(u.id)}
+async function doReset(){const un=$('#uu').value.trim().toLowerCase(),u=U.find(x=>x.user==un),rc=$('#rc').value.toUpperCase().replace(/[^A-Z0-9]/g,''),a=$('#p1').value;
+ if(!u||(await H(rc,u.s))!=u.rh)return err('ชื่อผู้ใช้หรือรหัสกู้คืนไม่ถูกต้อง');if(a.length<6)return err('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');if(a!=$('#p2').value)return err('รหัสผ่านสองช่องไม่ตรงกัน');
+ const n=rnd(12);u.h=await H(a,u.s);u.rh=await H(n,u.s);usave();pendU=u.id;lgv('code',fmt4(n))}
+function doWipe(){if(prompt('การล้างข้อมูลจะลบเคสและบัญชีผู้ใช้ทั้งหมด ย้อนกลับไม่ได้\nพิมพ์คำว่า ลบทั้งหมด เพื่อยืนยัน')!=='ลบทั้งหมด')return;try{[K,AK,UK,LK].forEach(k=>localStorage.removeItem(k))}catch(e){}S=[];U=[];A=null;CU=null;lgv('setup')}
+function enter(id){CU=U.find(x=>x.id==id);if(!CU)return lgv(U.length?'login':'setup');try{sessionStorage.setItem('it-sess',CU.id);localStorage.setItem(LK,CU.user)}catch(e){}$('#lg').hidden=true;document.body.classList.remove('lock');applyMe();today();if(showRetention())chain=true;else{showCarry();checkAlerts()}}
+function out(){try{sessionStorage.removeItem('it-sess')}catch(e){}CU=null;lgv('login')}
+$('#lg').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('#lg .btn');if(b)b.click()}});
+al.addEventListener('cancel',e=>e.preventDefault());
+cy.addEventListener('close',checkAlerts);
+rt.addEventListener('close',()=>{if(chain){chain=false;showCarry()}checkAlerts()});
+applyDept();fillStf();today();setInterval(()=>{render();checkAlerts()},6e4);
+let sid=null;try{sid=sessionStorage.getItem('it-sess')}catch(e){}
+if(sid&&U.some(x=>x.id==sid))enter(sid);else lgv(U.length?'login':'setup');
+</script>
+</body>
+</html>
